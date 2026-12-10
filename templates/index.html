@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftCourier | Courier Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="toast" class="toast"></div>
+
+    <section id="loginScreen" class="login-screen">
+        <div class="login-brand">
+            <div class="brand-mark">S</div>
+            <div>
+                <div class="brand-name">SwiftCourier</div>
+                <div class="brand-subtitle">DELIVERY MANAGEMENT</div>
+            </div>
+        </div>
+
+        <div class="login-layout">
+            <div class="login-intro">
+                <span class="eyebrow">SMARTER LOGISTICS</span>
+                <h1>Every parcel.<br><span>Every step.</span><br>Under control.</h1>
+                <p>Book, manage and track deliveries through one simple courier management platform.</p>
+                <div class="login-points">
+                    <span>✓ Secure account access</span>
+                    <span>✓ Order and payment visibility</span>
+                    <span>✓ Delivery status tracking</span>
+                </div>
+            </div>
+
+            <div class="login-card">
+                <h2>Welcome back</h2>
+                <p class="muted">Select your account type to continue.</p>
+
+                <div class="role-switch">
+                    <button type="button" class="role-option selected" data-role="customer">Customer</button>
+                    <button type="button" class="role-option" data-role="admin">Administrator</button>
+                </div>
+
+                <form id="loginForm">
+                    <input type="hidden" id="loginRole" value="customer">
+                    <label for="email">Email address</label>
+                    <input id="email" type="email" placeholder="Enter your email" required autocomplete="username">
+
+                    <label for="password">Password</label>
+                    <input id="password" type="password" placeholder="Enter your password" required autocomplete="current-password">
+
+                    <button class="btn btn-primary full-width" type="submit">Sign in <span>→</span></button>
+                </form>
+
+                <div class="demo-credentials">
+                    <strong>Demo login</strong>
+                    <p>Customer: customer@swiftcourier.com / customer123</p>
+                    <p>Admin: admin@swiftcourier.com / admin123</p>
+                </div>
+            </div>
+        </div>
+        <footer class="login-footer">SwiftCourier · Fast · Safe · Reliable</footer>
+    </section>
+
+    <div id="appScreen" class="app-screen hidden">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-mark small-mark">S</div>
+                <div>
+                    <div class="brand-name">SwiftCourier</div>
+                    <div class="brand-subtitle">LOGISTICS PORTAL</div>
+                </div>
+            </div>
+
+            <div class="sidebar-caption">WORKSPACE</div>
+            <button class="nav-item active" data-view="dashboard"><span>▦</span> Overview</button>
+            <button class="nav-item" data-view="orders"><span>▤</span> Orders <span id="navOrderCount" class="nav-count">0</span></button>
+            <button class="nav-item" data-view="payments"><span>◇</span> Payments</button>
+
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <div class="help-icon">✦</div>
+                    <strong>Need assistance?</strong>
+                    <p>Keep your delivery information updated for a smooth experience.</p>
+                </div>
+                <button id="logoutBtn" class="logout-btn"><span>↪</span> Sign out</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <div class="breadcrumb">SwiftCourier <span>/</span> <b id="breadcrumbPage">Overview</b></div>
+                    <h1 id="pageTitle">Overview</h1>
+                </div>
+                <div class="user-menu">
+                    <div class="avatar" id="userAvatar">U</div>
+                    <div>
+                        <strong id="userName">User</strong>
+                        <span id="userRole">Customer</span>
+                    </div>
+                    <span class="online-dot"></span>
+                </div>
+            </header>
+
+            <div class="page-body">
+                <section id="dashboardView" class="view">
+                    <div class="welcome-banner">
+                        <div>
+                            <span class="eyebrow light-eyebrow" id="welcomeLabel">YOUR DELIVERY SPACE</span>
+                            <h2 id="welcomeTitle">Good to see you.</h2>
+                            <p id="welcomeText">Manage your deliveries in one place.</p>
+                        </div>
+                        <div class="banner-art" aria-hidden="true">↗</div>
+                    </div>
+
+                    <div id="customerQuickActions" class="quick-actions hidden">
+                        <button class="btn btn-white" id="newBookingBtn">＋ Book a courier</button>
+                        <button class="btn btn-outline" id="trackLatestBtn">Track an order →</button>
+                    </div>
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Delivery overview</h2>
+                            <p class="muted">A quick summary of your current activity.</p>
+                        </div>
+                        <button class="btn btn-light" id="refreshBtn">↻ Refresh</button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <div class="stat-icon icon-blue">▤</div>
+                            <span id="statOneLabel">Total orders</span>
+                            <strong id="statOne">0</strong>
+                            <small>Orders in the system</small>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-icon icon-orange">◷</div>
+                            <span id="statTwoLabel">In progress</span>
+                            <strong id="statTwo">0</strong>
+                            <small>Not yet received</small>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-icon icon-green">✓</div>
+                            <span id="statThreeLabel">Completed</span>
+                            <strong id="statThree">0</strong>
+                            <small>Received by customer</small>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-icon icon-purple">₹</div>
+                            <span id="statFourLabel">Paid orders</span>
+                            <strong id="statFour">0</strong>
+                            <small>Payment recorded</small>
+                        </article>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-heading">
+                            <div>
+                                <h2>Recent orders</h2>
+                                <p class="muted">Latest booking and delivery updates.</p>
+                            </div>
+                            <button class="text-button" data-view="orders">View all →</button>
+                        </div>
+                        <div id="recentOrders" class="table-wrap"></div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-heading">
+                            <div>
+                                <h2>Find a shipment</h2>
+                                <p class="muted">Enter a tracking number to view its delivery progress.</p>
+                            </div>
+                        </div>
+                        <form id="trackForm" class="track-search">
+                            <input id="trackingInput" type="text" placeholder="Example: SWC-ABC1234567" required>
+                            <button class="btn btn-primary" type="submit">Track shipment</button>
+                        </form>
+                        <div id="trackingResult"></div>
+                    </div>
+                </section>
+
+                <section id="ordersView" class="view hidden">
+                    <div class="section-heading orders-heading">
+                        <div>
+                            <h2 id="ordersHeading">Your orders</h2>
+                            <p class="muted" id="ordersDescription">View and track your courier bookings.</p>
+                        </div>
+                        <button id="ordersBookingBtn" class="btn btn-primary">＋ Book a courier</button>
+                    </div>
+
+                    <div class="filter-row">
+                        <input id="orderSearch" type="search" placeholder="Search tracking number, recipient or address">
+                        <button class="btn btn-light" id="orderRefreshBtn">↻ Refresh orders</button>
+                    </div>
+                    <div class="content-card">
+                        <div id="ordersTable" class="table-wrap"></div>
+                    </div>
+                </section>
+
+                <section id="paymentsView" class="view hidden">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Payment history</h2>
+                            <p class="muted">View recorded payment transactions and their references.</p>
+                        </div>
+                        <button class="btn btn-light" id="paymentsRefreshBtn">↻ Refresh</button>
+                    </div>
+                    <div class="content-card">
+                        <div id="paymentsTable" class="table-wrap"></div>
+                    </div>
+                </section>
+            </div>
+            <footer class="app-footer">SwiftCourier <span>·</span> Delivery operations made simpler</footer>
+        </main>
+    </div>
+
+    <!-- Customer booking modal -->
+    <div id="bookingModal" class="modal hidden">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div>
+                    <span class="eyebrow">NEW SHIPMENT</span>
+                    <h2>Book a courier</h2>
+                    <p class="muted">Enter pickup, recipient and parcel details.</p>
+                </div>
+                <button class="close-btn" data-close-modal aria-label="Close">×</button>
+            </div>
+
+            <form id="bookingForm">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="recipientName">Recipient name *</label>
+                        <input id="recipientName" maxlength="100" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="recipientPhone">Recipient phone *</label>
+                        <input id="recipientPhone" maxlength="30" required>
+                    </div>
+                    <div class="form-field full-field">
+                        <label for="pickupAddress">Pickup address *</label>
+                        <textarea id="pickupAddress" rows="2" maxlength="1000" required></textarea>
+                    </div>
+                    <div class="form-field full-field">
+                        <label for="deliveryAddress">Delivery address *</label>
+                        <textarea id="deliveryAddress" rows="2" maxlength="1000" required></textarea>
+                    </div>
+                    <div class="form-field">
+                        <label for="parcelDescription">Parcel description *</label>
+                        <input id="parcelDescription" maxlength="255" placeholder="Documents, clothes, electronics..." required>
+                    </div>
+                    <div class="form-field">
+                        <label for="parcelWeight">Weight in kg *</label>
+                        <input id="parcelWeight" type="number" min="0.1" max="1000" step="0.1" value="1" required>
+                    </div>
+                </div>
+
+                <div class="price-preview">
+                    <div>
+                        <span>Estimated booking charge</span>
+                        <small>Demo rate: ₹50 base + ₹20 per kg</small>
+                    </div>
+                    <strong id="pricePreview">₹70.00</strong>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-light" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="submitBookingBtn">Confirm booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin status update modal -->
+    <div id="statusModal" class="modal hidden">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-panel compact-panel">
+            <div class="modal-header">
+                <div>
+                    <span class="eyebrow">DELIVERY OPERATIONS</span>
+                    <h2>Update shipment</h2>
+                    <p class="muted" id="statusOrderRef"></p>
+                </div>
+                <button class="close-btn" data-close-modal aria-label="Close">×</button>
+            </div>
+            <form id="statusForm">
+                <input type="hidden" id="statusOrderId">
+                <div class="form-field">
+                    <label for="deliveryStatus">Delivery status *</label>
+                    <select id="deliveryStatus" required>
+                        <option>Booked</option>
+                        <option>Picked Up</option>
+                        <option>In Transit</option>
+                        <option>Out for Delivery</option>
+                        <option>Delivered</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="currentLocation">Current location *</label>
+                    <input id="currentLocation" maxlength="255" placeholder="e.g. Bengaluru Sorting Centre" required>
+                </div>
+                <div class="form-field">
+                    <label for="statusNote">Update note</label>
+                    <input id="statusNote" maxlength="255" placeholder="Optional note">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-light" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tracking details modal -->
+    <div id="trackingModal" class="modal hidden">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div>
+                    <span class="eyebrow">SHIPMENT DETAILS</span>
+                    <h2>Delivery tracking</h2>
+                    <p class="muted" id="trackingModalRef"></p>
+                </div>
+                <button class="close-btn" data-close-modal aria-label="Close">×</button>
+            </div>
+            <div id="trackingModalBody"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
